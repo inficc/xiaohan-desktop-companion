@@ -1,0 +1,4 @@
+# 小涵 Live2D 桌宠 fork 的 bundle patch。一行同时挂载 Host 与 Client 两半。
+- insert:
+    - id: xiaohan-pet
+      name: xiaohan-live2d-pet

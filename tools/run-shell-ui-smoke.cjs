@@ -1,0 +1,43 @@
+// 用项目自带的 Electron 跑 tools/shell-ui-smoke.cjs（隐藏窗口，不干扰正在运行的壳）。
+const fs = require('node:fs')
+const path = require('node:path')
+const os = require('node:os')
+const { execFileSync, spawnSync } = require('node:child_process')
+
+const root = path.resolve(__dirname, '..')
+const home = process.env.DSH_HOME || path.join(os.homedir(), '.dsh')
+const shellFile = path.join(home, 'xiaohan-pet', 'shell.json')
+const electron = process.env.XIAOHAN_ELECTRON_EXE || path.join(root, 'shell', 'electron', 'node_modules', 'electron', 'dist', 'electron.exe')
+const smoke = path.join(__dirname, 'shell-ui-smoke.cjs')
+
+const port = Number(process.env.XH_BRIDGE_PORT) || JSON.parse(fs.readFileSync(shellFile, 'utf8')).port
+let token = process.env.XH_BRIDGE_TOKEN || ''
+if (!token) {
+  const out = execFileSync('powershell.exe', [
+    '-NoProfile',
+    '-Command',
+    "Get-CimInstance Win32_Process -Filter \"Name='electron.exe'\" | Select-Object -ExpandProperty CommandLine",
+  ], { encoding: 'utf8' })
+  const line = out.split(/\r?\n/).find((item) => /xiaohan\\shell\\app/i.test(item) && /--token=/i.test(item)) || ''
+  const match = line.match(/--token=([a-f0-9]+)/i)
+  token = match ? match[1] : ''
+}
+if (!port || !token) {
+  console.error('cannot discover running shell bridge port/token')
+  process.exit(1)
+}
+const env = { ...process.env }
+delete env.ELECTRON_RUN_AS_NODE
+const result = spawnSync(electron, [
+  '--no-sandbox',
+  path.join(__dirname, 'shell-ui-smoke.cjs'),
+  '--bridge=http://127.0.0.1:' + port,
+  '--token=' + token,
+], { encoding: 'utf8', env, timeout: 65000 })
+if (result.stdout) process.stdout.write(result.stdout)
+const passed = /UI_SMOKE_RESULT .*"ok":true/.test(result.stdout || '')
+if (!passed || result.status !== 0) {
+  if (result.stderr) process.stderr.write(result.stderr)
+  console.error('ui smoke exited with ' + String(result.status) + (result.error ? ': ' + result.error.message : ''))
+  process.exit(result.status || 1)
+}

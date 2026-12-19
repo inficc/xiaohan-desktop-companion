@@ -1,0 +1,7 @@
+{
+  "name": "xiaohan-desktop-shell",
+  "productName": "小涵桌面伙伴",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js"
+}
