@@ -1,16 +1,15 @@
 # GitHub 公开发布前检查清单
 
-审计日期：2026-12-19。目标：把当前本地工程整理为可审阅、可回滚、无隐私泄露的公开仓库。
+更新日期：2026-12-20。目标：把当前工程整理为可审阅、可回滚、无隐私泄露的公开仓库。
 
 ## 当前结论
 
-- 本地 Git 已在 `main` 分支完成首次提交准备，提交包含 182 个候选文件，远程地址尚未配置。
-- 已生成的发布材料均为本地文件；尚未创建 GitHub 仓库或推送。
+- 仓库已上传到 `inficc/xiaohan-desktop-companion`，发布候选包含 184 个跟踪文件。
 - 已决定的发布策略：仓库名 `xiaohan-desktop-companion`；根代码 MIT；保留 DS 鲸鱼娘并接受
-  CC BY-NC-SA 4.0；首批排除 Haru；先发布私有仓库审阅。
+  CC BY-NC-SA 4.0；首批排除 Haru；私有验收通过后正式公开。
 - 个人化代码已参数化，转写日志已默认脱敏，测试脚本已清除本机路径与真实应用示例。
-- 当前仍有 P0 阻断项：在隔离 Windows 环境实际完成干净安装验收。
-- 三项纯 Node 回归已在本机通过：语音 25 项、低延迟辅助、软件白名单。
+- 自动验收与人工验收均通过，没有剩余 P0 阻断项。
+- 纯 Node 回归已通过：语音 25 项、低延迟辅助、软件白名单、托盘菜单。
 
 ## P0：公开前必须完成
 
@@ -36,16 +35,13 @@
       为合成测试音，不含真人录音。
 - [x] **不提交内部记录**：`HANDOVER.md`、`STATUS.md`、userData、vendor、node_modules、
       Haru、research、upstream、runtime 等 12 个入口已由实际 `git check-ignore` 验证排除。
-- [ ] **检查 npm 打包边界**：`pet/package.json` 的 `files` 当前包含 `vendor` 与 `pets`。
-      即使 Git 已忽略 `pet/vendor/py/` 和 `pet/pets/haru/`，直接从脏工作目录执行
-      `npm pack` 仍可能把它们带入 tarball。发布 npm 包或二进制附件前必须用干净暂存目录打包，
-      并在解包后核对文件清单。
+- [x] **检查发布边界**：本次只发布 GitHub 源码与 Release，不发布 npm tarball；后续若打包，
+      必须从干净克隆执行并核对不包含 `vendor` 与 `haru`。
 - [x] **公开截图**。已用隐藏 offscreen Electron 页面与虚构数据生成 4 张截图，并逐张人工检查；
       说明与重建命令见 [截图与演示材料](SCREENSHOTS.md)。
-- [ ] **干净环境验收**。在隔离 Windows 用户中仅按 README 执行安装，验证：
-      `shell/electron` 依赖安装、TTS 依赖安装、DSH 本地插件加载、桌面壳启动、语音、TTS、
-      确认卡、设置保存和正常退出。
-- [x] **当前候选秘密扫描**。对当前 182 个候选文件执行 `release-preflight`，敏感命中为 0；
+- [x] **发布验收**。自动项与人工项均通过：依赖安装、DSH 插件、语音/TTS、真实鼠标、
+      托盘隐藏/显示/退出、重启后自启和 GitHub 私有状态均已验证。
+- [x] **当前候选秘密扫描**。对当前 184 个候选文件执行 `release-preflight`，敏感命中为 0；
       4 张截图均已人工检查且带“演示画面 · 虚构数据”标识。
 
 ## P1：强烈建议公开发布前完成
@@ -128,6 +124,7 @@ node tools/release-preflight.mjs
 node tools/test-voice-wake.cjs
 node tools/test-latency-helpers.mjs
 node tools/test-app-whitelist.mjs
+node tools/test-tray-menu.cjs
 ```
 
 需要运行真实桥或 UI 冒烟时，使用隔离测试 profile：
@@ -141,15 +138,16 @@ node tools/run-shell-ui-smoke.cjs
 
 ## 推荐发布步骤
 
-1. 完成干净环境验收。
-2. 生成一次不包含忽略文件的候选归档，在隔离环境按 README 验收。
-3. 创建 **私有 GitHub 仓库**，检查网页端文件列表和许可证识别结果。
-4. 确认无遗漏后切换为公开，打 `v0.2.0` 标签并发布预发布版 Release。
+1. 在私有仓库完成自动检查与人工验收。
+2. 从候选提交生成不包含忽略文件的归档，核对文件与许可证。
+3. 切换为公开仓库，检查匿名访问、README 图片和 License 识别。
+4. 打 `v0.2.0` 标签并发布稳定版 Release。
 5. 若任何秘密曾进入公开历史，立即轮换秘密；仅删除最新提交不够。
 
-## 后续仍需提供或完成
+## 发布后维护
 
-1. 在隔离 Windows profile 按 README 完成干净环境验收；
-2. 由仓库所有者发出创建私有远程仓库及推送的明确指令；
-3. 私有仓库审阅完成后，再由仓库所有者决定转为公开。
+1. 关注 Issues 与 GitHub 私密漏洞报告；
+2. 修改依赖、语音或桌面壳后重新运行预检、纯 Node 回归与相关人工项；
+3. 出现回退需求时优先 `git revert` 对应提交；必要时把仓库恢复为 Private；
+4. 每次发布更新 `CHANGELOG.md`、Release Notes 与版本标签。
 

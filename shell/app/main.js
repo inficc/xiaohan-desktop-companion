@@ -8,6 +8,7 @@ const { app, BrowserWindow, screen, session, Tray, Menu, nativeImage } = require
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
+const { createTrayController } = require('./tray.cjs')
 
 const DSH_HOME = process.env.XIAOHAN_DSH_HOME || path.join(os.homedir(), '.dsh')
 const LOG_DIR = path.join(DSH_HOME, 'xiaohan-pet')
@@ -48,7 +49,7 @@ if (!bridge || !token) {
 let wins = []
 const ignoreState = new Map()
 let loopTimer = null
-let tray = null
+let trayController = null
 
 function liveWindows() {
   return wins.filter((w) => w && !w.isDestroyed())
@@ -68,30 +69,18 @@ function toggleVisibility() {
 
 // 系统托盘：给一个随时隐藏/显示小涵、以及干净退出（而不是从任务管理器强杀）的入口。
 function ensureTray() {
-  if (tray) return
-  try {
-    const iconPath = path.join(__dirname, '..', '..', 'pet', 'icon.png')
-    if (!fs.existsSync(iconPath)) { log('tray icon missing: ' + iconPath); return }
-    tray = new Tray(nativeImage.createFromPath(iconPath))
-    tray.setToolTip('小涵 · 桌面伙伴')
-    const sync = () => {
-      const visible = !allHidden()
-      tray.setContextMenu(Menu.buildFromTemplate([
-        { label: visible ? '隐藏小涵' : '显示小涵', click: toggleVisibility },
-        { type: 'separator' },
-        { label: '退出小涵', click: () => app.quit() },
-      ]))
-    }
-    tray.on('click', toggleVisibility)
-    sync()
-    for (const w of liveWindows()) {
-      w.on('show', sync)
-      w.on('hide', sync)
-    }
-    log('tray ready')
-  } catch (error) {
-    log('tray failed', String((error && error.stack) || error))
-  }
+  if (trayController) return
+  trayController = createTrayController({
+    Tray,
+    Menu,
+    nativeImage,
+    app,
+    iconPath: path.join(__dirname, '..', '..', 'pet', 'icon.png'),
+    getWindows: liveWindows,
+    toggleVisibility,
+    log,
+  })
+  trayController.ensureTray()
 }
 
 function setWindowIgnore(w, ignore) {

@@ -1,12 +1,10 @@
 # 拟提交文件清单
 
-更新日期：2026-12-19。本清单记录首次本地提交所包含的 182 个候选文件，供私有仓库建立前
-审阅。提交只存在于本地 `main`，没有配置远程地址。
+更新日期：2026-12-20。本清单记录当前发布候选的 184 个文件，供私有仓库审阅。
 
 ## 总体规模
 
-首次提交前由 `git ls-files --others --exclude-standard` 核对为 182 个候选文件，总大小约
-10.16 MB。提交后可使用 `git ls-files` 查看同一清单。
+当前由 Git 跟踪 184 个文件，总大小约 10.16 MB。
 大体积依赖、运行数据、内部记录、调研副本、Haru 与 Python vendor 均不包含在内。
 
 ## 根目录
@@ -113,6 +111,7 @@ pet/src/vendor-entry.ts
 ```text
 shell/app/main.js
 shell/app/package.json
+shell/app/tray.cjs
 shell/electron/package-lock.json
 shell/electron/package.json
 ```
@@ -139,6 +138,7 @@ tools/shell-ui-smoke.cjs
 tools/syntax-check.cjs
 tools/test-app-whitelist.mjs
 tools/test-latency-helpers.mjs
+tools/test-tray-menu.cjs
 tools/test-tts.mjs
 tools/test-voice-wake.cjs
 ```
@@ -174,7 +174,7 @@ git ls-files --others --exclude-standard | Select-String -Pattern '^(shell/userd
 
 本次实际结果：
 
-- 首次提交文件：182 个，约 10.16 MB；
+- 当前候选文件：184 个，约 10.16 MB；
 - 敏感模式扫描：0 命中；
 - 禁止目录/文件误入：0；
 - `.gitignore` 命中：12 个本地入口；

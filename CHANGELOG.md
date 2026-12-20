@@ -2,9 +2,9 @@
 
 本项目遵循以功能阶段为主的版本记录。日期使用 Asia/Shanghai 时区。
 
-## [0.2.0] - 2026-12-19
+## [0.2.0] - 2026-12-20
 
-第一阶段开发版的公开发布候选。
+第一阶段正式发布。
 
 ### 新增
 
@@ -25,20 +25,27 @@
 - 只读发布预检 `tools/release-preflight.mjs`、干净环境验收手册，以及基于虚构数据的
   offscreen Electron 截图生成工具与 4 张公开演示截图。
 
+### 修复
+
+- 托盘左键改为直接打开“隐藏/显示小涵”和“退出小涵”菜单，修复只能看到图标但不见操作按钮的问题。
+
 ### 验证
 
-- 2026-12-19 发布审计中运行：
+- 2026-12-20 发布验收通过：
+  - `tools/release-preflight.mjs`：通过，184 个候选文件；
   - `node tools/test-voice-wake.cjs`：25 项通过。
   - `node tools/test-latency-helpers.mjs`：通过。
   - `node tools/test-app-whitelist.mjs`：通过。
-- 真实麦克风、扬声器听感、系统托盘点按和开机自启等桌面体验仍需干净环境人工复验。
+  - `node tools/test-tray-menu.cjs`：通过。
+  - `node tools/test-tts.mjs`、真实桥语音 E2E 与隐藏 Electron UI 冒烟：通过。
+- 人工验收：真人语音唤醒、扬声器朗读、鼠标穿透与拖动、托盘菜单隐藏/显示/退出、正常退出
+  后重启、Windows 登录自启与 GitHub 私有状态全部通过。
 
-### 发布前注意
+### 发布信息
 
 - Haru 模型按已确认策略不纳入首批公开提交。
 - 已确定仓库 `inficc/xiaohan-desktop-companion` 与根代码 MIT 许可证。
-- 第三方组件和提示音许可文本已整理到 `licenses/`，演示截图与验收材料已准备；仍需完成
-  隔离 Windows 环境的最终人工验收。
+- 第三方组件和提示音许可文本已整理到 `licenses/`，演示截图与验收材料已准备。
 
 详细发布说明见 [v0.2.0 Release Notes](docs/RELEASE_NOTES_v0.2.0.md)。
 

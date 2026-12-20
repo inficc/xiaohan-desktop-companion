@@ -63,13 +63,15 @@ node tools/release-preflight.mjs
 node tools/test-voice-wake.cjs
 node tools/test-latency-helpers.mjs
 node tools/test-app-whitelist.mjs
+node tools/test-tray-menu.cjs
 ```
 
 通过标准：
 
 - 语音唤醒 / VAD / WAV 编码 25 项全部通过；
 - 低延迟辅助测试通过；
-- 软件白名单、设置路由与 `userName` 持久化测试通过。
+- 软件白名单、设置路由与 `userName` 持久化测试通过；
+- 托盘左键弹出菜单、隐藏/显示标签同步和退出动作测试通过。
 
 ### TTS 独立测试
 
@@ -176,7 +178,7 @@ node tools/run-demo-screenshot-capture.cjs
 
 自动检查：
 - release-preflight：
-- 三组纯 Node 回归：
+- 纯 Node 回归：
 - TTS：
 - bridge-voice-e2e：
 - run-shell-ui-smoke：

@@ -4,10 +4,10 @@
 它既是 DSH 页面内的 Live2D 插件，也可以启动独立的透明置顶桌面壳。桌面壳与页面内模式
 互斥，只保留一个活动显示层。
 
-> 当前状态：第一阶段开发版（`0.2.0`）发布候选。仓库名已确定为
-> `inficc/xiaohan-desktop-companion`，计划先发布私有仓库审阅。创建仓库前仍需在干净环境
-> 完成安装验收，见 [发布前检查清单](docs/RELEASE_CHECKLIST.md) 与
-> [拟提交文件清单](docs/COMMIT_CANDIDATES.md)。
+> 当前状态：第一阶段 `0.2.0` 已通过自动与人工验收，仓库位于
+> `inficc/xiaohan-desktop-companion`。功能、验证范围和已知限制见
+> [v0.2.0 发布说明](docs/RELEASE_NOTES_v0.2.0.md) 与
+> [发布检查清单](docs/RELEASE_CHECKLIST.md)。
 
 ## 主要功能
 
@@ -143,15 +143,16 @@ licenses/            随客户端分发的第三方许可全文
 
 ## 测试
 
-当前可在不启动 DSH 的情况下运行三项纯 Node 回归：
+当前可在不启动 DSH 的情况下运行纯 Node 回归：
 
 ```powershell
 node tools/test-voice-wake.cjs
 node tools/test-latency-helpers.mjs
 node tools/test-app-whitelist.mjs
+node tools/test-tray-menu.cjs
 ```
 
-2026-12-19 审计时三项均通过，其中语音回归共 25 项。真实 DSH、SenseVoice、TTS 与
+其中语音回归共 25 项。真实 DSH、SenseVoice、TTS 与
 Electron 的联调命令及其前置条件见开发指南；运行前应确认不会向公开日志或截图泄露本机数据。
 发布候选还提供只读预检：
 

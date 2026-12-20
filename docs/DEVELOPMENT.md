@@ -50,10 +50,11 @@ node tools/release-preflight.mjs
 node tools/test-voice-wake.cjs
 node tools/test-latency-helpers.mjs
 node tools/test-app-whitelist.mjs
+node tools/test-tray-menu.cjs
 ```
 
 `release-preflight.mjs` 检查 Git 候选、必需文件、忽略规则、敏感模式和 Markdown 链接。
-2026-12-19 基线结果：预检通过，语音唤醒 25 项通过，低延迟辅助通过，白名单通过。
+基线结果：预检通过，语音唤醒 25 项通过，低延迟辅助、白名单和托盘菜单测试通过。
 
 ### 真实桥语音 E2E
 
@@ -122,6 +123,7 @@ node tools/release-preflight.mjs
 node tools/test-voice-wake.cjs
 node tools/test-latency-helpers.mjs
 node tools/test-app-whitelist.mjs
+node tools/test-tray-menu.cjs
 ```
 
 然后按 [发布前检查清单](RELEASE_CHECKLIST.md) 与
