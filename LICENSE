@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This MIT license applies to original project code and documentation, and does
-not override licenses or terms attached to upstream or third-party material.
-In particular:
-
-- Upstream plugin code retains the MIT notice in pet/LICENSE:
-  Copyright (c) 2026 A8Chann.
-- pet/pets/ds-whale-girl and images derived from it, including pet/icon.png
-  and relevant files under pet/docs/, are licensed under CC BY-NC-SA 4.0.
-- Third-party libraries, models, sounds, and tools retain their own licenses;
-  see THIRD_PARTY_NOTICES.md and pet/pets/ds-whale-girl/LICENSE.
